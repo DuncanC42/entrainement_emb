@@ -47,6 +47,18 @@ void EXTI15_10_IRQHandler(void)
 {
 	HAL_GPIO_EXTI_IRQHandler(GPIO_PIN_13);
 }
+
+
+void EXTI9_5_IRQHandler(void)
+{
+
+	uint16_t var = 0;
+
+	var = EXTI->PR;
+
+
+	HAL_GPIO_EXTI_IRQHandler(var);
+}
 //===========================================================
 void EXTI4_IRQHandler(void)
 {

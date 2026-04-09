@@ -138,7 +138,19 @@ uint32_t HAL_GPIO_ReadPort(GPIO_TypeDef* GPIOx, uint16_t mask) // //uint32_t io_
 //===============================================================================
 uint8_t HAL_GPIO_ReadPin(GPIO_TypeDef* GPIOx, uint16_t GPIO_Pin)
 {
-	// A COMPLETER
+uint16_t var = 0;
+
+var = GPIOx->IDR;
+var = var & GPIO_Pin;
+
+
+
+
+if ( var == GPIO_Pin) { return 1;}
+
+else { return 0; }
+
+
 }
 //===============================================================================
 void HAL_GPIO_WritePort(GPIO_TypeDef* GPIOx, uint16_t val, uint16_t mask) // //uint32_t io_read(GPIO_t *gpio, uint16_t mask)
@@ -148,7 +160,12 @@ void HAL_GPIO_WritePort(GPIO_TypeDef* GPIOx, uint16_t val, uint16_t mask) // //u
 //===============================================================================
 void HAL_GPIO_WritePin(GPIO_TypeDef* GPIOx, uint16_t GPIO_Pin, uint16_t val)
 {
-	// A COMPLETER
+
+	if ( val == 1 )
+	{GPIOx -> ODR |= GPIO_Pin;}
+	else
+	{GPIOx -> ODR &= ~GPIO_Pin;}
+
 }
 //===============================================================================
 

@@ -14,12 +14,33 @@ uint32_t sw_right_raw(void)
 //====================================================================
 uint32_t sw_left_raw(void)
 {
-	return 0; // A COMPLETER);
+
+	uint16_t var;
+
+	/*var = GPIOC -> IDR;
+
+	var = var & (1 <<1 );
+
+	if ( var == 1<<1 ) return 1;
+	else return 0;
+*/
+
+	 return HAL_GPIO_ReadPin(GPIOC,1<<1);
+
 }
 //====================================================================
 uint32_t sw_center_raw(void)
 {
-	return 0; // A COMPLETER
+
+	uint16_t var;
+
+	var = GPIOB -> IDR;
+
+	var = var & (1 <<5 );
+
+	return var >> 5;
+
+
 }
 //====================================================================
 uint32_t sw_up_raw(void)

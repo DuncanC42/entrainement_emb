@@ -33,12 +33,43 @@ void HAL_MspInit(void)
 	  __GPIOC_CLK_ENABLE();
 
 	  HAL_GPIO_LEDS_MspInit();
-	  HAL_GPIO_SWITCHS_MspInit();
+	  HAL_GPIO_SWITCH_RIGHT_EXTI_MspInit();
+	  HAL_GPIO_SWITCH_CENTER_EXTI_MspInit();
 	  HAL_TIM2_MspInit();
 	  HAL_TIM5_MspInit();
 	  HAL_UART2_MspInit();
 	  HAL_LCD_MspInit();
 
+}
+
+
+void HAL_GPIO_SWITCH_CENTER_EXTI_MspInit()
+{
+	  GPIO_InitTypeDef  GPIO_InitStruct;
+
+	  GPIO_InitStruct.Pin = GPIO_PIN_5;
+	  GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING;
+	  GPIO_InitStruct.Pull = GPIO_NOPULL;
+
+	  HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
+
+	  NVIC_SetPriority(EXTI9_5_IRQn, EXTI9_5_IRQ_PRIO);
+	  NVIC_EnableIRQ(EXTI9_5_IRQn);
+
+}
+
+void HAL_GPIO_SWITCH_RIGHT_EXTI_MspInit()
+{
+	  GPIO_InitTypeDef  GPIO_InitStruct;
+
+	  GPIO_InitStruct.Pin = GPIO_PIN_0;
+	  GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING;
+	  GPIO_InitStruct.Pull = GPIO_NOPULL;
+
+	  HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
+
+	  NVIC_SetPriority(EXTI0_IRQn, EXTI0_IRQ_PRIO);
+	  NVIC_EnableIRQ(EXTI0_IRQn);
 }
 //===========================================================
 // LED_RED   --> PB4
@@ -47,6 +78,19 @@ void HAL_MspInit(void)
 void HAL_GPIO_LEDS_MspInit(void)
 {
 	  GPIO_InitTypeDef  GPIO_InitStruct;
+
+
+	  GPIO_InitStruct.Pin = GPIO_PIN_4;
+      GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+      GPIO_InitStruct.Pull = GPIO_NOPULL;
+      GPIO_InitStruct.Speed = GPIO_SPEED_MEDIUM;
+      HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
+
+
+
+
+
+
 }
 //===========================================================
 // SW_UP     --> PA4
@@ -56,6 +100,12 @@ void HAL_GPIO_LEDS_MspInit(void)
 // SW_LEFT   --> PC1
 void HAL_GPIO_SWITCHS_MspInit()
 {
+	GPIO_InitTypeDef  GPIO_InitStruct;
+
+	  GPIO_InitStruct.Pin = GPIO_PIN_1;
+	  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+	  GPIO_InitStruct.Pull = GPIO_NOPULL;
+	  HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
 
 }
 
@@ -68,6 +118,9 @@ void  HAL_TIM2_MspInit(void)
 void  HAL_TIM5_MspInit(void)
 {
 	__TIM5_CLK_ENABLE();
+
+	 NVIC_SetPriority(TIM5_IRQn, TIM5_IRQ_PRIO);
+	 NVIC_EnableIRQ(TIM5_IRQn);
 }
 
 //===========================================================

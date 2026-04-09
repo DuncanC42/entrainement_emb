@@ -14,7 +14,31 @@ void nucleo_led(uint32_t on)
 //=======================================================
 void red_led(uint32_t on)
 {
-	// A COMPLETER
+
+
+	if(on == 1)
+	{
+	HAL_GPIO_WritePin(GPIOB, 1<<4, 0);
+	}
+	else
+	{
+	HAL_GPIO_WritePin(GPIOB, 1<<4, 1);
+	}
+
+	/*if( on == 1 )
+	{
+		GPIOB -> ODR = GPIOB -> ODR & ~(1<<4);
+
+	}
+	else
+	{
+
+		GPIOB -> ODR = GPIOB -> ODR | ( 1<< 4);
+	}
+*/
+
+
+
 }
 //=======================================================
 void green_led(uint32_t on)
